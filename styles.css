@@ -1,9 +1,9 @@
 #main-nav {
     position: fixed;
-    top: -2px;
+    top: 0px;
     width: 100%;
     z-index: 1000;
-    padding: 1px 40px; 
+    padding: 1px 50px; 
     transition: all 0.4s ease;
     font-family: 'Montserrat', sans-serif;
     display: flex;
@@ -14,7 +14,7 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    width: 80%;
+    width: 97%;
 }
 
 .brand {
@@ -30,113 +30,48 @@
     display: flex;
     gap: 30px;
     align-items: center;
-    padding: 0 70px;
+    padding: 20px 180px;
 }
 
 .menu-links a {
     text-decoration: none;
-    color: white;
-    font-size: 0.75rem;
+    color:white;
+    font-size: 12px;
     font-weight: 700;
     letter-spacing: 2px;
     transition: 0.3s;
 }
 
 .menu-links a:hover {
-    opacity: 0.7;
+    color: #3f4242;
 }
-/* Clase para el scroll */
-.nav-scroll {
-    background-color: rgba(0, 0, 0, 0.95);
-    padding: 15px 0;
-}
+
 .reserva-btn {
     border: 1px solid white;
     padding: 8px 18px;
     transition: 0.3s;
 }
 
+.menu-links a, .reserva-btn {
+    transition: all 0.3s ease-in-out !important;
+}
+
 .reserva-btn:hover {
-    color: black;
+    color: rgb(0, 0, 0);
     background-color:#c4a45a;
     border: 1px solid #c4a45a;
 }
 
-/*casita*/
-
-.logo-container {
-    display: flex;
-    align-items:end;
-    gap: 20px;
-    color: white;
-    font-family: 'Montserrat', sans-serif;
-}
-
-
-.house-box {
-    position:relative;
-    width: 47px;
-    height: 32px;
-    border: 5px solid white;
-    border-top: none;
-    display: flex;
-    justify-content: center;
-    align-items:center;
-}
-
-      
-.house-box::before {
-    content: "";
-    position: absolute;
-    top: -21px; 
-    width: 35px;
-    height: 36px;
-    border-top: 5px solid white;
-    border-left: 5px solid white;
-    transform: rotate(45deg);
-}
-
-      
-.cup {
-    width: 17px;
-    height: 17px;
-    border: 5px solid white;
-    border-bottom-left-radius: 8px;
-    border-bottom-right-radius: 8px;
-    position: relative;
-    margin-top: -2px;
-    margin-left: -5px;
-}
-
-.cup::after {
-    content: "";
-    position: absolute;
-    right: -15px;
-    top: -2px;
-    width: 8px;
-    height: 10px;
-    border: 5px solid white;
-    border-left: none;
-    border-radius: 0 10px 10px 0;
-}
-
-.text-container {
-    display: flex;
-    flex-direction: column;
-    line-height: 0.9;
-    font-size: 25px;
-    font-weight: 900;
-    text-transform: uppercase;
-}
-/**/
 
 
 
 .hero-section {
-    height: 100vh;
-    background-image: linear-gradient(rgba(0,0,0,0.35), rgba(0,0,0,0.35)), url('PORTADA.jpg');
+    height: 660px;
+    background-image: linear-gradient(rgba(0, 0, 0, 0.619), rgba(0, 0, 0, 0.555)), url('PORTADA.jpg');
     background-size: cover;
     background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
     display: flex;
     align-items: center; 
     padding: 4% 10%;
@@ -171,10 +106,15 @@
 .btn-primario {
     background-color: #e2c075;
     color: black;
+    gap: 30px;
     padding: 18px 35px;
     text-decoration: none;
-    font-weight: 800;
-    font-size: 0.85rem;
+    font-weight: 700;
+    font-size: 14px;
+}
+.btn-primario:hover{
+    background-color:darkgoldenrod ;
+
 }
 
 .btn-secundario {
@@ -183,7 +123,7 @@
     padding: 18px 35px;
     text-decoration: none;
     font-weight: 800;
-    font-size: 0.85rem;
+    font-size: 13px;
     transition: 0.3s;
 }
 
@@ -354,7 +294,7 @@ h2 {
 
 
 .seccion-organico {
-    background-color:darkslategray; 
+    background-color:darkslategrey; 
     color: white;
     padding: 80px 10%;
     font-family: 'Montserrat', sans-serif;
@@ -371,21 +311,21 @@ h2 {
 }
 
 .label-top {
-    font-size: 0.7rem;
+    font-size: 13px;
     letter-spacing: 3px;
-    color: black;
+    color: #a3a0a0;
 }
 
 h2 {
-    font-size: 3.5rem;
+    font-size: 50px;
     line-height: 1;
     margin: 20px 0;
     font-weight: 800;
 }
 
 .descripcion-cafe {
-    font-size: 1rem;
-    color: black;
+    font-size: 16px;
+    color: #a3a0a0;
     line-height: 1.6;
     margin-bottom: 40px;
     max-width: 450px;
@@ -395,15 +335,15 @@ h2 {
 .grid-precios {
     display: grid;
     grid-template-columns: 1fr 1fr; 
-    border-top: 1px solid #2d3a2f;
-    border-left: 1px solid #2d3a2f;
+    border-top: 2px solid #2d3a2f;
+    border-left: 2px solid #2d3a2f;
     margin-bottom: 40px;
 }
 
 .item-precio {
     padding: 20px;
-    border-right: 1px solid #2d3a2f;
-    border-bottom: 1px solid #2d3a2f;
+    border-right: 2px solid #2d3a2f;
+    border-bottom: 2px solid #2d3a2f;
     display: flex;
     flex-direction: column;
     gap: 5px;
@@ -411,12 +351,12 @@ h2 {
 
 .item-precio strong {
     font-size: 1rem;
-    font-weight: 600;
+    font-weight: bold;
 }
 
 .item-precio span {
-    font-size: 0.85rem;
-    color: #888;
+    font-size: 14px;
+    color:  #a3a0a0;
 }
 
 .btn-ver-todos {
@@ -769,7 +709,7 @@ h2 {
 }
 
 .footer-logo {
-    width: 150px;
+    width: 110px;
     margin-bottom: 20px;
 }
 
@@ -926,3 +866,811 @@ h2 {
         height: 30px;
     }
 }
+
+/* 2DA PAGINA*/
+
+.hero-container1 {
+    /* La imagen de fondo */
+    background-image: url('INTERIOR.jpg');
+    background-size: cover;
+    background-position: center;
+    height: 500px; /* Altura fija o puedes usar 60vh */
+    width: 100%;
+    position: relative;
+    display: flex;
+    align-items: flex-end; /* Posiciona el texto abajo */
+    overflow: hidden;
+}
+
+/* Capa oscura opcional para mejorar legibilidad */
+.hero-overlay1 {
+    background: linear-gradient(transparent -10%, rgba(0,0,0,0.7));
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: flex-end;
+    padding: 50px;
+}
+
+.hero-text1 {
+    color: #ffffff;
+    font-family: 'Montserrat', sans-serif;
+}
+
+.hero-subtitle1 {
+    font-size: 0.9rem;
+    letter-spacing: 5px;
+    margin-bottom: 10px;
+    font-weight: 400;
+}
+
+.hero-title1 {
+    font-size: 3.5rem;
+    font-weight: 700;
+    margin: 0;
+}
+
+
+
+.concept-section {
+    background-color: #0a0a0a; /* Negro profundo */
+    color: #ffffff;
+    padding: 100px 20px;
+    font-family: 'Montserrat', sans-serif;
+}
+
+.container {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.concept-label {
+    display: block;
+    font-size: 12px;
+    letter-spacing: 4px;
+    color: #666;
+    margin-bottom: 30px;
+}
+
+.concept-title {
+    font-size: 3.5rem;
+    font-weight: 700;
+    line-height: 1.1;
+    margin-bottom: 40px;
+    max-width: 800px;
+}
+
+.concept-description {
+    max-width: 700px;
+}
+
+.highlight {
+    font-size: 1.2rem;
+    line-height: 1.6;
+    color: #cccccc;
+    margin-bottom: 25px;
+}
+
+.sub-text {
+    font-size: 0.95rem;
+    line-height: 1.8;
+    color: #888;
+    margin-bottom: 40px;
+}
+
+/* Contenedor de etiquetas/botones */
+.concept-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.tag-btn {
+    background: transparent;
+    border: 1px solid #333;
+    color: #888;
+    padding: 10px 20px;
+    font-size: 11px;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.tag-btn:hover {
+    border-color: #ffffff;
+    color: #ffffff;
+}
+
+
+
+
+.gallery1 .cards {
+    transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+}
+/* --- CONFIGURACIÓN HORIZONTAL --- */
+.gallery1 {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    
+    /* CONFIGURACIÓN DE IMAGEN DE FONDO */
+    background-image: linear-gradient(rgba(0, 0, 0, 0.392), rgba(0, 0, 0, 0.551)), url('fondo1.jpg');
+    background-size: cover;      /* Hace que la imagen cubra todo el espacio sin deformarse */
+    background-position: center; /* Centra la imagen */
+    background-repeat: no-repeat;
+    background-attachment: fixed; /* Opcional: crea un efecto de fondo estático al hacer scroll */
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.gallery1 .carousel-container {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    perspective: 1200px; /* Profundidad 3D */
+}
+
+.gallery1 .cards {
+    display: flex; /* ALINEACIÓN HORIZONTAL */
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    transform-style: preserve-3d;
+    transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+    /* Este transform se actualizará con JS para mover el carrusel */
+}
+
+.gallery1 .card {
+    flex: 0 0 250px; /* Ancho fijo para cada tarjeta */
+    height: 350px;
+    margin: 0 20px; /* Espacio entre tarjetas */
+    background-color: #f5e6d380;
+    border-radius: 15px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 30px;
+    text-align: center;
+    color: rgba(255,255,255,0.5);
+    
+    /* Efecto lateral inicial */
+    transform: scale(0.8) translateZ(-200px);
+    opacity: 0.5;
+    transition: all 0.5s ease;
+}
+.gallery-status{
+    font-family: 'Montserrat', sans-serif;
+    font-size: 30px;
+    font-weight: 700;
+    color: #f7eac3ed;
+}
+
+/* Tarjeta Activa (Central) */
+.gallery1 .card.active {
+    transform: scale(1.1) translateZ(0); /* Se acerca al usuario */
+    background-color: #F5E6D3;
+    color: white;
+    opacity: 1;
+    z-index: 5;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+}
+
+.gallery1 .card-content p {
+    font-size: 0.9rem;
+    margin-top: 15px;
+    display: none; /* Escondemos el texto en las laterales */
+}
+
+.gallery1 .card.active p {
+    display: block; /* Solo se ve en la activa */
+}
+
+/* --- BOTONES --- */
+.gallery1 .controls {
+    margin-top: 40px;
+    z-index: 10;
+}
+.gallery1 .btn-next { background: #65a12f; color: white; border: none; padding: 10px 25px; cursor: pointer; border-radius: 4px; margin: 5px; }
+.gallery1 .btn-prev { background: #444; color: white; border: none; padding: 10px 25px; cursor: pointer; border-radius: 4px; margin: 5px; } 
+
+.gallery1 .carousel-container {
+    perspective: 2000px; /* Profundidad para el efecto 3D */
+    height: 450px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.gallery1 .cards {
+    position: relative;
+    width: 280px; /* Ancho de la tarjeta */
+    height: 380px;
+    transform-style: preserve-3d;
+    transition: transform 1s cubic-bezier(0.4, 0, 0.2, 1);
+    /* No hay translateX aquí, solo rotación */
+}
+
+.gallery1 .card {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* Quitamos el margin y usamos transform para posicionarlas en círculo */
+    transition: all 0.5s ease;
+}
+
+/* Posicionamiento de las 4 tarjetas en el círculo (90 grados cada una) */
+/* Calculamos translateZ para que se separen del centro */
+.gallery1 .card:nth-child(1) { transform: rotateY(0deg) translateZ(350px); }
+.gallery1 .card:nth-child(2) { transform: rotateY(90deg) translateZ(350px); }
+.gallery1 .card:nth-child(3) { transform: rotateY(180deg) translateZ(350px); }
+.gallery1 .card:nth-child(4) { transform: rotateY(270deg) translateZ(350px); }
+
+/* Cuando la tarjeta está de frente (activa) */
+.gallery1 .card.active {
+    box-shadow: 0 0 30px rgba(196, 164, 90, 0.5);
+    filter: brightness(1.2);
+}
+
+/* Oscurecemos las que están de lado o atrás */
+.gallery1 .card:not(.active) {
+    opacity: 0.6;
+    filter: blur(2px) grayscale(0.5);
+}
+
+
+
+.guide-section {
+    background-color:#F3EBDD; /* Color crema de fondo */
+    color: #1a1a1a;
+    padding: 80px 10%;
+    font-family: 'Montserrat', sans-serif;
+}
+
+.guide-label {
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: #888;
+    text-transform: uppercase;
+}
+
+.guide-main-title {
+    font-size: 3rem;
+    font-weight: 700;
+    margin: 20px 0 60px 0;
+    line-height: 1.1;
+}
+
+/* Configuración del Grid */
+.guide-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* Dos columnas iguales */
+    border-top: 1px solid #ddd; /* Línea superior */
+}
+
+.guide-item {
+    padding: 60px 40px;
+    border-bottom: 1px solid #ddd; /* Línea horizontal */
+}
+
+/* Línea vertical divisoria (solo para la columna de la izquierda) */
+.guide-item:nth-child(odd) {
+    border-right: 1px solid #ddd;
+}
+
+.number {
+    display: block;
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #d4af37; /* Color dorado/ocre */
+    margin-bottom: 20px;
+}
+
+.guide-item h3 {
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.guide-item p {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: #555;
+    max-width: 400px;
+}
+
+.place-section {
+    background-color:darkslategrey; /* Fondo crema */
+    padding: 100px 8%;
+    font-family: 'Montserrat', sans-serif;
+}
+
+.place-container {
+    display: flex;
+    align-items: center;
+    gap: 60px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Columna de Texto */
+.place-text {
+    flex: 1;
+}
+
+.label {
+    font-size: 14px;
+    font-weight: 400;
+    letter-spacing: 3px;
+    color: white;
+}
+
+.title {
+    font-size: 3rem;
+    font-weight: 700;
+    margin: 20px 0;
+    line-height: 1.1;
+    color: rgb(255, 255, 255);
+}
+
+.description {
+    font-size: 1rem;
+    line-height: 1.6;
+    color: #E5E4E2;
+    margin-bottom: 30px;
+}
+
+.credits {
+    font-size: 0.85rem;
+    color:  #E5E4E2;
+    margin-bottom: 40px;
+    line-height: 1.5;
+}
+
+.link-visit {
+    text-decoration: none;
+    color: white;
+    font-size: 12px;
+    font-weight: 700;
+    border-bottom: 1px solid #AFEEEE;
+    padding-bottom: 5px;
+    transition: opacity 0.3s;
+}
+
+/* Columna de Galería */
+.place-gallery {
+    flex: 1.2;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.gallery-top {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.gallery-top img, .gallery-bottom img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Mantiene la proporción sin deformar */
+    display: block;
+}
+
+.img-small {
+    aspect-ratio: 4 / 3;
+}
+
+.img-large {
+    aspect-ratio: 16 / 7;
+}
+
+
+
+/* --- ESTILOS DE LA BARRA INFINITA --- */
+
+
+
+
+/*VALORES*/
+
+:root {
+  --espresso:   #2C1A0E;
+  --latte:      #7B4F2E;
+  --cream:      #F5EFE6;
+  --gold:       #C49A3C;
+  --warm-white: #DBCAB7;
+}
+
+
+/* ── EQUIPO ─────────────────────────────────── */
+.section-equipo { 
+    padding: 90px 0;
+    background-color:#E8E2D6; 
+}
+.section-equipo h2 {
+  font-family: 'Montserrat', sans-serif;
+  font-size: clamp(1.9rem, 4vw, 2.8rem);
+  color: var(--espresso);
+}
+
+
+
+.team-card {
+  background: #fff;
+  border: 1px solid rgba(196,154,60,.2);
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 12px rgba(44,26,14,.07);
+  transition: box-shadow .25s;
+}
+.team-card:hover { box-shadow: 0 6px 24px rgba(44,26,14,.13); }
+
+.team-card-header {
+  padding: 2rem 1.5rem 1.4rem;
+  text-align: center;
+  background: var(--warm-white);
+  border-bottom: 1px solid rgba(196,154,60,.15);
+}
+.team-img-wrap {
+  width: 130px;
+  height: 130px;
+  border-radius: 50%;
+  overflow: hidden;
+  margin: 0 auto 1rem;
+  border: 4px solid var(--gold);
+}
+.team-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.team-card-header h5 {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 15px;
+  color: var(--espresso);
+  margin-bottom: .2rem;
+}
+.team-role {
+  font-size: .75rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--latte);
+  margin-bottom: .9rem;
+}
+.team-social a {
+  color: var(--latte);
+  font-size: 1.05rem;
+  margin: 0 .3rem;
+  transition: color .2s;
+}
+.team-social a:hover { color: var(--gold); }
+
+/* Botón ver CV */
+.btn-ver-cv {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  margin-top: 1rem;
+  font-size: .78rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--latte);
+  background: none;
+  border: 1px solid rgba(123,79,46,.3);
+  border-radius: 50px;
+  padding: .35rem 1rem;
+  cursor: pointer;
+  transition: background .2s, color .2s;
+}
+.btn-ver-cv:hover,
+.btn-ver-cv.active {
+  background: var(--espresso);
+  color: var(--gold);
+  border-color: var(--espresso);
+}
+.btn-ver-cv i { font-size: .85rem; transition: transform .3s; }
+.btn-ver-cv.active i { transform: rotate(180deg); }
+
+/* Panel CV */
+.cv-panel {
+  padding: 0 1.5rem;
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height .45s ease, padding .3s ease;
+  background: #fff;
+}
+.cv-panel.open {
+  max-height: 1000px;
+  padding: 1.4rem 1.5rem 1.6rem;
+}
+
+/* Elementos del CV */
+.cv-section-title {
+  font-size: .7rem;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--gold);
+  border-bottom: 1px solid rgba(196,154,60,.25);
+  padding-bottom: .4rem;
+  margin-bottom: .8rem;
+  margin-top: 1.1rem;
+}
+.cv-section-title:first-child { margin-top: 0; }
+
+.cv-item { margin-bottom: .7rem; }
+.cv-item-title {
+  font-weight: 700;
+  font-size: .88rem;
+  color: var(--espresso);
+  margin-bottom: .05rem;
+}
+.cv-item-sub {
+  font-size: .8rem;
+  color: var(--latte);
+  font-weight: 400;
+}
+.cv-item-desc {
+  font-size: .82rem;
+  color: #6b4f38;
+  font-weight: 300;
+  line-height: 1.6;
+  margin-top: .2rem;
+}
+
+.cv-skill-badge {
+  display: inline-block;
+  font-size: .72rem;
+  font-weight: 700;
+  background: var(--cream);
+  color: var(--latte);
+  border-radius: 50px;
+  padding: .2rem .75rem;
+  margin: .2rem .2rem 0 0;
+}
+
+.cv-placeholder {
+  text-align: center;
+  padding: 1.2rem 0;
+  color: rgba(123,79,46,.4);
+  font-style: italic;
+  font-size: .88rem;
+  border: 2px dashed rgba(196,154,60,.25);
+  border-radius: 6px;
+}
+
+/* ── BANNER CTA ─────────────────────────────── */
+.section-cta {
+  background: linear-gradient(90deg, var(--latte), var(--espresso));
+  padding: 70px 0;
+}
+.section-cta h2 {
+  font-family: 'Montserrat', sans-serif;
+  color: #fff;
+  font-size: clamp(1.6rem, 4vw, 2.4rem);
+}
+.section-cta p { color: rgba(255,255,255,.72); font-weight: 300; }
+
+.btn-gold {
+  background: var(--gold);
+  color: var(--espresso);
+  font-weight: 700;
+  letter-spacing: 1px;
+  border: none;
+  padding: .75rem 2rem;
+  border-radius: 2px;
+  text-decoration: none;
+  transition: opacity .2s, transform .2s;
+  display: inline-block;
+}
+.btn-gold:hover { opacity: .88; transform: translateY(-2px); color: var(--espresso); }
+
+
+
+
+/*3RA PAGINA*/
+.contact-header {
+    /* Corregido el nombre de la propiedad y configurado para que la foto no se repita */
+    background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('cafe11.jpg'); 
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    
+    /* Espaciado para que se vea como en la imagen */
+    padding: 12px 8%; 
+    font-family: 'Montserrat', sans-serif;
+    border-bottom: 1px solid #1a1a1a;
+    min-height: 350px; /* Altura mínima para que la foto respire */
+    display: flex;
+    align-items: center;
+}
+
+.contact-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+.contact-label {
+    display: block;
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: #999; /* Un gris más claro para que resalte sobre la imagen */
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    font-weight: 600;
+}
+
+.contact-title {
+    color: #ffffff;
+    font-size: 5.5rem; /* Tamaño grande e impactante */
+    font-weight: 700;
+    margin: 0;
+    letter-spacing: -3px; /* El toque 'compacto' del diseño original */
+    line-height: 1;
+}
+
+/* Contenedor principal para evitar usar el body */
+.contact-section-wrapper {
+    background-color: #f4eee2; /* Color de fondo crema de la imagen */
+    padding: 60px 20px;
+    font-family: 'Helvetica', Arial, sans-serif;
+    color: #333;
+}
+
+.contact-section-wrapper .contact-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    gap: 50px;
+    flex-wrap: wrap;
+}
+
+/* --- Columna Izquierda --- */
+.contact-section-wrapper .contact-left {
+    flex: 1.5;
+    min-width: 320px;
+}
+
+.contact-section-wrapper .main-title {
+    font-size: 42px;
+    font-weight: 800;
+    margin-top: 0;
+    margin-bottom: 30px;
+    color: #2c2c2c;
+}
+
+.contact-section-wrapper .form-row {
+    display: flex;
+    gap: 15px;
+}
+
+.contact-section-wrapper .form-group {
+    margin-bottom: 25px;
+    flex: 1;
+}
+
+.contact-section-wrapper label {
+    display: block;
+    font-size: 13px;
+    font-weight: bold;
+    margin-bottom: 10px;
+    color: #555;
+}
+
+.contact-section-wrapper input, 
+.contact-section-wrapper select, 
+.contact-section-wrapper textarea {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #ddd;
+    background-color: #fdfdfd;
+    font-size: 14px;
+    box-sizing: border-box;
+}
+
+.contact-section-wrapper textarea {
+    height: 150px;
+    border: 2px solid #000; /* Borde negro grueso como la imagen */
+    resize: none;
+}
+
+.contact-section-wrapper .btn-submit {
+    width: 100%;
+    background-color: #dec07d;
+    border: none;
+    padding: 18px;
+    font-weight: bold;
+    font-size: 14px;
+    letter-spacing: 1.5px;
+    cursor: pointer;
+    margin-bottom: 30px;
+    transition: background 0.3s;
+}
+
+.contact-section-wrapper .btn-submit:hover {
+    background-color: #ccac66;
+}
+
+.contact-section-wrapper .whatsapp-banner {
+    background-color: #e9f0e3;
+    padding: 25px;
+}
+
+.contact-section-wrapper .whatsapp-banner p {
+    margin: 0 0 5px 0;
+}
+
+.contact-section-wrapper .whatsapp-banner a {
+    color: #4a7c44;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* --- Columna Derecha --- */
+.contact-section-wrapper .contact-right {
+    flex: 1;
+    min-width: 300px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.contact-section-wrapper .info-box {
+    background-color: #e9e5db;
+    padding: 25px;
+}
+
+.contact-section-wrapper .label-header {
+    display: block;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: #888;
+    margin-bottom: 15px;
+    font-weight: bold;
+}
+
+.contact-section-wrapper .icon-text {
+    font-size: 14px;
+    margin: 8px 0;
+}
+
+.contact-section-wrapper hr {
+    border: 0;
+    border-top: 1px solid #d4d0c5;
+    margin: 15px 0;
+}
+
+.contact-section-wrapper .day-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13.5px;
+    margin-bottom: 5px;
+}
+
+.contact-section-wrapper .delivery-box {
+    background-color: #000;
+    color: #fff;
+    padding: 25px;
+}
+
+.contact-section-wrapper .delivery-box p {
+    margin: 0;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+
+/*4TA PAGINA*/
