@@ -57,46 +57,55 @@ window.addEventListener("scroll", function() {
     } 
 });
 
-document.addEventListener("DOMContentLoaded", () => {
-    const cardsContainer = document.querySelector(".gallery1 .cards");
-    const cards = document.querySelectorAll(".gallery1 .card");
-    const prevBtn = document.querySelector(".gallery1 .btn-prev");
-    const nextBtn = document.querySelector(".gallery1 .btn-next");
 
-    let currentIndex = 0;
-    let rotationDegree = 0;
+/* ═══════════════════════════════════════════════
+   THE COFFEE HOUSE — Nosotros
+   Archivo: nosotros.js
+═══════════════════════════════════════════════ */
 
-    function updateRotation() {
-        // 1. Aplicamos la rotación al contenedor padre
-        // Usamos grados negativos para que al dar "Next" gire hacia el frente
-        cardsContainer.style.transform = `rotateY(${rotationDegree}deg)`;
+/**
+ * Abre o cierra el panel del currículum de un miembro del equipo.
+ * @param {HTMLElement} btn - El botón que fue presionado
+ */
+function toggleCV(btn) {
+  const panel = btn.closest('.team-card').querySelector('.cv-panel');
+  const isOpen = panel.classList.contains('open');
 
-        // 2. Manejo de la clase active
-        cards.forEach((card, index) => {
-            // Usamos el residuo (%) para saber qué tarjeta está al frente
-            const isFront = index === (Math.abs(currentIndex) % cards.length);
-            // Si el índice es negativo, la lógica cambia un poco:
-            const actualIndex = currentIndex >= 0 
-                ? currentIndex % cards.length 
-                : (cards.length + (currentIndex % cards.length)) % cards.length;
-            
-            card.classList.toggle("active", index === actualIndex);
-        });
-    }
+  panel.classList.toggle('open', !isOpen);
+  btn.classList.toggle('active', !isOpen);
 
-    nextBtn.addEventListener("click", () => {
-        currentIndex++;
-        rotationDegree -= 90; // Gira 90 grados a la izquierda
-        updateRotation();
-    });
+  btn.innerHTML = isOpen
+    ? '<i class="bi bi-chevron-down"></i> Ver currículum'
+    : '<i class="bi bi-chevron-up"></i> Ocultar currículum';
+}
 
-    prevBtn.addEventListener("click", () => {
-        currentIndex--;
-        rotationDegree += 90; // Gira 90 grados a la derecha
-        updateRotation();
-    });
 
-    updateRotation();
+new Swiper('.card-wrapper', {
+  loop: true,
+  spaceBetween:30,
+  
+
+  // If we need pagination
+  pagination: {
+    el: '.swiper-pagination',
+    clickable:true,
+    dynamicBullets: true
+  },
+
+  // Navigation arrows
+  navigation: {
+    nextEl: '.swiper-button-next',
+    prevEl: '.swiper-button-prev',
+  },
+  breakpoints:{
+    0: {
+        slidesPerView: 1
+    },
+    768: {
+        slidesPerView: 2
+    },
+    1024: {
+        slidesPerView: 3
+    },
+  }
 });
-
-

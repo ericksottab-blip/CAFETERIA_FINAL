@@ -53,7 +53,7 @@
 }
 
 .menu-links a, .reserva-btn {
-    transition: all 0.3s ease-in-out !important;
+    transition: all 0.3s ease-in-out;
 }
 
 .reserva-btn:hover {
@@ -67,11 +67,8 @@
 
 .hero-section {
     height: 660px;
-    background-image: linear-gradient(rgba(0, 0, 0, 0.619), rgba(0, 0, 0, 0.555)), url('PORTADA.jpg');
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-    background-attachment: fixed;
+    position: relative; /* Necesario para posicionar el video y el contenido */
+    overflow: hidden;
     display: flex;
     align-items: center; 
     padding: 4% 10%;
@@ -79,6 +76,71 @@
     font-family: 'Montserrat', sans-serif;
 }
 
+.video-container {
+    position: fixed; /* O absolute, dependiendo de tu estructura */
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: -1; /* Lo envía al fondo */
+    overflow: hidden;
+}
+
+.video-container iframe {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 100vw;
+    height: 100vh;
+    transform: translate(-50%, -50%);
+    pointer-events: none; /* Evita que el usuario interactúe con el video de YT */
+}
+
+/* Ajuste para pantallas anchas (asegura que no queden franjas negras) */
+@media (min-aspect-ratio: 16/9) {
+    .video-container iframe {
+        height: 56.25vw; /* 9/16 * 100 */
+    }
+}
+
+/* Ajuste para pantallas altas */
+@media (max-aspect-ratio: 16/9) {
+    .video-container iframe {
+        width: 177.78vh; /* 16/9 * 100 */
+    }
+}
+
+/* Capa de degradado (Overlay) */
+.video-container::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(rgba(0, 0, 0, 0.619), rgba(0, 0, 0, 0.555));
+    z-index: 1;
+}
+
+.video-container iframe {
+    width: 100vw;
+    height: 56.25vw; /* 16:9 Aspect Ratio */
+    min-height: 100vh;
+    min-width: 177.77vh; 
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+}
+
+/* Asegurar que el contenido esté sobre el video */
+.hero-content {
+    position: relative;
+    z-index: 2;
+}
+
+/* Tus estilos de botones y texto se mantienen igual */
 .lugar-hero {
     display: block;
     font-size: 0.8rem;
@@ -86,7 +148,6 @@
     color: #ccc;
     margin-bottom: 20px;
     font-weight: 400;
-    padding: 0 6px;
 }
 
 .hero-text {
@@ -106,15 +167,15 @@
 .btn-primario {
     background-color: #e2c075;
     color: black;
-    gap: 30px;
     padding: 18px 35px;
     text-decoration: none;
     font-weight: 700;
     font-size: 14px;
+    transition: 0.3s;
 }
-.btn-primario:hover{
-    background-color:darkgoldenrod ;
 
+.btn-primario:hover {
+    background-color: darkgoldenrod;
 }
 
 .btn-secundario {
@@ -133,15 +194,13 @@
 }
 
 
-
-
 .hero-cafe {
     color: white;
     padding: 100px 6% ;
     min-height: 50%;
     display: flex;
     align-items: center;
-    font-family: 'Helvetica', sans-serif;
+    font-family: 'Montserrat', sans-serif;
     background-color: #000;
 }
 
@@ -203,6 +262,9 @@ body{
     background-color:darkslategray;
     margin: -8px;
 }
+
+/*TERCER CUADRO*/
+
 .favoritos {
     background-color: #f2e9e1;
     padding: 80px 10%;
@@ -236,7 +298,6 @@ h2 {
     font-size: 0.9rem;
     border-bottom: 1px solid #1a1a1a;
 }
-
 
 .grid-productos {
     display: grid;
@@ -681,7 +742,7 @@ h2 {
 }
 
 
-
+/*FOOTER*/
 
 
 
@@ -870,26 +931,34 @@ h2 {
 /* 2DA PAGINA*/
 
 .hero-container1 {
-    /* La imagen de fondo */
-    background-image: url('INTERIOR.jpg');
+    /* Tu imagen de fondo */
+    background-image: url('INTERIOR1.jpg');
+    
+    /* EL CAMBIO: Esto fija la imagen al fondo de la pantalla */
+    background-attachment: fixed; 
+    
     background-size: cover;
     background-position: center;
-    height: 500px; /* Altura fija o puedes usar 60vh */
+    background-repeat: no-repeat; /* Evita que la imagen se duplique */
+    
+    
+    height: 500px; 
     width: 100%;
     position: relative;
     display: flex;
-    align-items: flex-end; /* Posiciona el texto abajo */
+    align-items: flex-end; 
     overflow: hidden;
+    
 }
-
 /* Capa oscura opcional para mejorar legibilidad */
 .hero-overlay1 {
     background: linear-gradient(transparent -10%, rgba(0,0,0,0.7));
+    background-attachment: fixed;
     width: 100%;
     height: 100%;
     display: flex;
     align-items: flex-end;
-    padding: 50px;
+    padding: 50px 150px;
 }
 
 .hero-text1 {
@@ -915,7 +984,7 @@ h2 {
 .concept-section {
     background-color: #0a0a0a; /* Negro profundo */
     color: #ffffff;
-    padding: 100px 20px;
+    padding: 120px 300px;
     font-family: 'Montserrat', sans-serif;
 }
 
@@ -937,7 +1006,7 @@ h2 {
     font-weight: 700;
     line-height: 1.1;
     margin-bottom: 40px;
-    max-width: 800px;
+    max-width: 8000px;
 }
 
 .concept-description {
@@ -984,148 +1053,8 @@ h2 {
 
 
 
-.gallery1 .cards {
-    transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
-}
-/* --- CONFIGURACIÓN HORIZONTAL --- */
-.gallery1 {
-    position: relative;
-    width: 100%;
-    min-height: 100vh;
-    
-    /* CONFIGURACIÓN DE IMAGEN DE FONDO */
-    background-image: linear-gradient(rgba(0, 0, 0, 0.392), rgba(0, 0, 0, 0.551)), url('fondo1.jpg');
-    background-size: cover;      /* Hace que la imagen cubra todo el espacio sin deformarse */
-    background-position: center; /* Centra la imagen */
-    background-repeat: no-repeat;
-    background-attachment: fixed; /* Opcional: crea un efecto de fondo estático al hacer scroll */
 
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    overflow: hidden;
-}
-
-.gallery1 .carousel-container {
-    width: 100%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    perspective: 1200px; /* Profundidad 3D */
-}
-
-.gallery1 .cards {
-    display: flex; /* ALINEACIÓN HORIZONTAL */
-    list-style: none;
-    padding: 0;
-    margin: 0;
-    transform-style: preserve-3d;
-    transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1);
-    /* Este transform se actualizará con JS para mover el carrusel */
-}
-
-.gallery1 .card {
-    flex: 0 0 250px; /* Ancho fijo para cada tarjeta */
-    height: 350px;
-    margin: 0 20px; /* Espacio entre tarjetas */
-    background-color: #f5e6d380;
-    border-radius: 15px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    padding: 30px;
-    text-align: center;
-    color: rgba(255,255,255,0.5);
-    
-    /* Efecto lateral inicial */
-    transform: scale(0.8) translateZ(-200px);
-    opacity: 0.5;
-    transition: all 0.5s ease;
-}
-.gallery-status{
-    font-family: 'Montserrat', sans-serif;
-    font-size: 30px;
-    font-weight: 700;
-    color: #f7eac3ed;
-}
-
-/* Tarjeta Activa (Central) */
-.gallery1 .card.active {
-    transform: scale(1.1) translateZ(0); /* Se acerca al usuario */
-    background-color: #F5E6D3;
-    color: white;
-    opacity: 1;
-    z-index: 5;
-    box-shadow: 0 20px 40px rgba(0,0,0,0.5);
-}
-
-.gallery1 .card-content p {
-    font-size: 0.9rem;
-    margin-top: 15px;
-    display: none; /* Escondemos el texto en las laterales */
-}
-
-.gallery1 .card.active p {
-    display: block; /* Solo se ve en la activa */
-}
-
-/* --- BOTONES --- */
-.gallery1 .controls {
-    margin-top: 40px;
-    z-index: 10;
-}
-.gallery1 .btn-next { background: #65a12f; color: white; border: none; padding: 10px 25px; cursor: pointer; border-radius: 4px; margin: 5px; }
-.gallery1 .btn-prev { background: #444; color: white; border: none; padding: 10px 25px; cursor: pointer; border-radius: 4px; margin: 5px; } 
-
-.gallery1 .carousel-container {
-    perspective: 2000px; /* Profundidad para el efecto 3D */
-    height: 450px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.gallery1 .cards {
-    position: relative;
-    width: 280px; /* Ancho de la tarjeta */
-    height: 380px;
-    transform-style: preserve-3d;
-    transition: transform 1s cubic-bezier(0.4, 0, 0.2, 1);
-    /* No hay translateX aquí, solo rotación */
-}
-
-.gallery1 .card {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    /* Quitamos el margin y usamos transform para posicionarlas en círculo */
-    transition: all 0.5s ease;
-}
-
-/* Posicionamiento de las 4 tarjetas en el círculo (90 grados cada una) */
-/* Calculamos translateZ para que se separen del centro */
-.gallery1 .card:nth-child(1) { transform: rotateY(0deg) translateZ(350px); }
-.gallery1 .card:nth-child(2) { transform: rotateY(90deg) translateZ(350px); }
-.gallery1 .card:nth-child(3) { transform: rotateY(180deg) translateZ(350px); }
-.gallery1 .card:nth-child(4) { transform: rotateY(270deg) translateZ(350px); }
-
-/* Cuando la tarjeta está de frente (activa) */
-.gallery1 .card.active {
-    box-shadow: 0 0 30px rgba(196, 164, 90, 0.5);
-    filter: brightness(1.2);
-}
-
-/* Oscurecemos las que están de lado o atrás */
-.gallery1 .card:not(.active) {
-    opacity: 0.6;
-    filter: blur(2px) grayscale(0.5);
-}
-
-
+/*OTRO RECUADRO*/
 
 .guide-section {
     background-color:#F3EBDD; /* Color crema de fondo */
@@ -1186,8 +1115,10 @@ h2 {
     max-width: 400px;
 }
 
+/**/
+
 .place-section {
-    background-color:darkslategrey; /* Fondo crema */
+    background-color:darkslategrey; 
     padding: 100px 8%;
     font-family: 'Montserrat', sans-serif;
 }
@@ -1674,3 +1605,4 @@ h2 {
 
 
 /*4TA PAGINA*/
+

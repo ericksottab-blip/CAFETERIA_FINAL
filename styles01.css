@@ -1,0 +1,80 @@
+.container-select {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+body{
+    background-color:gainsboro;
+}
+.card-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    max-width: 1400px; /* Evita que las tarjetas se estiren demasiado en pantallas gigantes */
+    width: 100%;
+}
+.card {
+    border-radius: 50px;
+    width: 400px;
+    background-color: #fff; /* Blanco puro como en la foto */
+    overflow: hidden;      /* Crucial: recorta la imagen para que siga la curva del borde */
+    box-shadow: 0px 4px 8px rgba(0,0,0,0.1); /* Sombra un poco más suave */
+    margin: 20px;
+    border: 2px solid transparent;
+    font-family: sans-serif; /* Tipografía limpia */
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    border: 2px solid transparent; /* Borde invisible para que no "salte" al aparecer */
+}
+
+.card img {
+    border-radius: 50px;
+    width: 100%;
+    height: 300px;         /* Reducimos la altura para que se vea como en tu ejemplo */
+    display: block;
+    object-fit: cover;     /* Centra y recorta la imagen automáticamente */
+}
+
+.card-content {
+    padding: 20px;         /* Un poco más de aire alrededor del texto */
+}
+
+.card-content h3 {
+    font-size: 24px;
+    margin-bottom: 10px;
+    color: #000;           /* Título bien negro */
+}
+
+.card-content p {
+    color: #666;
+    font-size: 14px;       /* Un poco más pequeño para el estilo moderno */
+    line-height: 1.5;      /* Mejor lectura */
+    margin-bottom: 20px;
+}
+
+.card-content .btn {
+    display: inline-block;
+    padding: 10px 20px;
+    background-color: #333;
+    color: #fff;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 14px;
+    border-radius: 50px;
+}
+
+.card:hover {
+    transform: translateY(-10px); /* La tarjeta sube un poquito, muy elegante */
+    border-color: darkgoldenrod;
+    box-shadow: 0px 10px 20px rgba(184, 134, 11, 0.3); /* Sombra color oro oscuro */
+}
+.card:hover .card-content .btn {
+    background-color: darkgoldenrod;
+    color: #000;
+}
+
+/* El botón necesita su propia transición para que el color no cambie de golpe */
+.card-content .btn {
+    /* ... tus propiedades anteriores ... */
+    transition: background-color 0.4s ease, color 0.4s ease;
+}
+
